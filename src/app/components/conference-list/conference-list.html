@@ -8,11 +8,9 @@
       </div>
     </div>
 
-    <!-- Aucune conférence enregistrée -->
     @if (upcoming.length === 0) {
       <p class="empty">Aucune conférence n'est enregistrée pour le moment.</p>
     } @else {
-      <!-- Two-way data binding : la saisie met à jour searchTerm et la liste se filtre -->
       <input
         class="search"
         type="text"
@@ -26,21 +24,12 @@
 
       <div class="grid">
         @for (conf of filteredConferences; track conf.id) {
-          <article class="conf-card" (click)="toggleDetails(conf.id)">
-            <!-- Pipe uppercase : affichage en majuscules sans modifier la donnée -->
+          <article class="conf-card" [routerLink]="['/conferences', conf.id]">
             <h3>{{ conf.title | uppercase }}</h3>
-
-            <!-- Pipe date : formatage de la date -->
             <p><strong>Date :</strong> {{ conf.date | date: 'dd/MM/yyyy' }}</p>
             <p><strong>Lieu :</strong> {{ conf.place }}</p>
             <p><strong>Places restantes :</strong> {{ remaining(conf) }}</p>
 
-            @if (selectedId === conf.id) {
-              <p class="details">{{ conf.description }}</p>
-              <p class="details">Participants : {{ conf.nbParticipants }} / {{ conf.maxParticipants }}</p>
-            }
-
-            <!-- 3 états du bouton gérés via ngClass -->
             <button
               class="btn"
               [ngClass]="{
