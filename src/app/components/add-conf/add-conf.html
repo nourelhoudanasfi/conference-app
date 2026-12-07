@@ -1,0 +1,57 @@
+<div class="form-container">
+  <h2>Ajouter une conférence</h2>
+
+  <form [formGroup]="addConfForm" (ngSubmit)="show(addConfForm)">
+
+    <div class="form-group">
+      <label for="title">Titre</label>
+      <input type="text" id="title" name="title" formControlName="title" placeholder="Titre de la conférence">
+      @if (addConfForm.get('title')?.errors?.['required'] && addConfForm.get('title')?.touched) {
+        <span class="error">Le titre est requis.</span>
+      }
+      @if (addConfForm.get('title')?.errors?.['minlength'] && addConfForm.get('title')?.touched) {
+        <span class="error">Le titre doit contenir au moins 3 caractères.</span>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="lieu">Lieu</label>
+      <input type="text" id="lieu" name="lieu" formControlName="lieu" placeholder="Lieu de la conférence">
+      @if (addConfForm.get('lieu')?.errors?.['required'] && addConfForm.get('lieu')?.touched) {
+        <span class="error">Le lieu est requis.</span>
+      }
+      @if (addConfForm.get('lieu')?.errors?.['minlength'] && addConfForm.get('lieu')?.touched) {
+        <span class="error">Le lieu doit contenir au moins 3 caractères.</span>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="description">Description</label>
+      <textarea id="description" name="description" formControlName="description" placeholder="Description de la conférence" rows="4"></textarea>
+      @if (addConfForm.get('description')?.invalid && addConfForm.get('description')?.touched) {
+        <span class="error">La description est requise.</span>
+      }
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="date">Date</label>
+        <input type="date" id="date" formControlName="date">
+        @if (addConfForm.get('date')?.invalid && addConfForm.get('date')?.touched) {
+          <span class="error">La date est requise.</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="maxParticipants">Nombre max de participants</label>
+        <input type="number" id="maxParticipants" formControlName="maxParticipants" placeholder="ex: 50" min="1">
+        @if (addConfForm.get('maxParticipants')?.invalid && addConfForm.get('maxParticipants')?.touched) {
+          <span class="error">Le nombre de participants est requis (minimum 1).</span>
+        }
+      </div>
+    </div>
+
+    <button type="submit" [disabled]="addConfForm.invalid">Ajouter la conférence</button>
+
+  </form>
+</div>
