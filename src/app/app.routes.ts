@@ -5,13 +5,19 @@ import { Notifications } from './components/notifications/notifications';
 import { ConferenceList } from './components/conference-list/conference-list';
 import { ConferenceDetails } from './components/conference-details/conference-details';
 import { ErrorPage } from './components/error-page/error-page';
+import { Inscription } from './components/inscription/inscription';
 
 export const routes: Routes = [
   { path: '', redirectTo: '/conferences', pathMatch: 'full' },
   { path: 'profil', component: Profil },
   { path: 'friends', component: Friends },
   { path: 'notifications', component: Notifications },
-  { path: 'conferences', component: ConferenceList },
+  {
+    path: 'conferences',
+    component: ConferenceList,
+    children: [{ path: 'inscription/:id', component: Inscription }],
+  },
   { path: 'conferences/:id', component: ConferenceDetails },
+ 
   { path: '**', component: ErrorPage },
 ];

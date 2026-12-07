@@ -38,7 +38,8 @@
                 'btn-full': remaining(conf) === 0
               }"
               [disabled]="remaining(conf) === 0"
-              (click)="register(conf); $event.stopPropagation()"
+              [routerLink]="['/conferences', 'inscription', conf.id]"
+              (click)="$event.stopPropagation()"
             >
               {{ remaining(conf) === 0 ? 'Complet' : "S'inscrire" }}
             </button>
@@ -47,4 +48,7 @@
       </div>
     }
   </div>
+
+  <h2>Inscription à la conférence</h2>
+  <router-outlet />
 </section>

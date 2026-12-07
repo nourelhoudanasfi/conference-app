@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Conference } from '../models/conference';
+import { inject } from '@angular/core';
 
 @Injectable({
   providedIn: 'root',
@@ -43,4 +44,7 @@ export class ConfService {
       nbParticipants: 80,
     },
   ];
+  getConferenceById(id: number): Conference | undefined {
+    return this.conferences.find((c) => c.id === id);
+}
 }

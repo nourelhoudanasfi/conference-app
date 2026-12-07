@@ -1,0 +1,10 @@
+<h3>Id de la conférence : {{ id() }}</h3>
+
+@if (confdetails(); as c) {
+  <p>Titre : {{ c.title }}</p>
+  <p>Date : {{ c.date | date: 'dd/MM/yyyy' }}</p>
+  <p>Lieu : {{ c.place }}</p>
+  <p>Nombre de participants : {{ c.nbParticipants }} / {{ c.maxParticipants }}</p>
+} @else {
+  <p>Conférence introuvable.</p>
+}

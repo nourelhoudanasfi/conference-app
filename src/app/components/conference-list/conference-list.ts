@@ -1,13 +1,13 @@
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DatePipe, NgClass, UpperCasePipe } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { RouterLink, RouterOutlet } from '@angular/router';
 import { Conference } from '../../models/conference';
 import { ConfService } from '../../services/conf-service';
 
 @Component({
   selector: 'app-conference-list',
-  imports: [FormsModule, NgClass, UpperCasePipe, DatePipe, RouterLink],
+  imports: [FormsModule, NgClass, UpperCasePipe, DatePipe, RouterLink, RouterOutlet],
   templateUrl: './conference-list.html',
   styleUrl: './conference-list.css',
 })
@@ -28,11 +28,5 @@ export class ConferenceList {
 
   remaining(c: Conference): number {
     return c.maxParticipants - c.nbParticipants;
-  }
-
-  register(c: Conference): void {
-    if (this.remaining(c) > 0) {
-      c.nbParticipants++;
-    }
   }
 }
